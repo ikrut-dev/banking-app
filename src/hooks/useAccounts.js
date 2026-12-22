@@ -4,21 +4,9 @@ import axios from "axios";
 export const useAccounts = () => {
   const [accounts, setAccounts] = useState([]);
 
-  let config = {
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      common: {
-        "X-API-Key": "ieLWvByj0Z7obl0aLmVzmiJgbjVXZf987aoRts59",
-      },
-    },
-  };
   const fetchAccounts = () => {
     axios
-      .get(
-        "https://vhmfz744o2.execute-api.eu-west-2.amazonaws.com/dev/data",
-        config
-      )
+      .get("/api/accounts")
       .then(function (response) {
         const { accounts } = response.data.body;
         const getCurrency = (currency) => {

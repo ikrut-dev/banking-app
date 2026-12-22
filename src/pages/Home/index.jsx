@@ -13,7 +13,7 @@ const Home = () => {
 
   useEffect(() => {
     if (accounts.length) {
-      setSelectedAccount(accounts[1]);
+      setSelectedAccount(accounts[1] ?? accounts[0]);
     }
   }, [accounts]);
   return (
