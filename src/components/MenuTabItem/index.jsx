@@ -1,6 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { useMatch } from "react-router";
+import { Link, useMatch } from "react-router-dom";
 import "./style.scss";
 
 const MenuTabItem = ({ to, name, image, activeImage }) => {
