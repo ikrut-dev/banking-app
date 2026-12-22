@@ -8,8 +8,8 @@ import Form from "./component/Form";
 import { useAccounts } from "../../hooks/useAccounts";
 
 const Home = () => {
-  const [selectedAccount, setSelectedAccount] = useState({});
-  const { accounts } = useAccounts();
+  const [selectedAccount, setSelectedAccount] = useState(null);
+  const { accounts, unavailable } = useAccounts();
 
   useEffect(() => {
     if (accounts.length) {
@@ -20,10 +20,13 @@ const Home = () => {
     <div className="home">
       <div className="account_section">
         <h2 className="account_section_title">Your accounts</h2>
+        {unavailable && (
+          <p role="status">Account data is currently unavailable.</p>
+        )}
         <CurencyAccounts
           accounts={accounts}
           onSelectAccount={setSelectedAccount}
-          selectedId={selectedAccount.id}
+          selectedId={selectedAccount?.id}
         />
         <AccountAdditional />
       </div>

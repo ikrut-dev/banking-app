@@ -4,6 +4,8 @@ import axios from "axios";
 export const useAccounts = () => {
   const [accounts, setAccounts] = useState([]);
 
+  const [unavailable, setUnavailable] = useState(false);
+
   const fetchAccounts = () => {
     axios
       .get("/api/accounts")
@@ -48,8 +50,8 @@ export const useAccounts = () => {
         });
         setAccounts(accountsWithIds);
       })
-      .catch(function (error) {
-        console.log(error);
+      .catch(function () {
+        setUnavailable(true);
       });
   };
 
@@ -58,5 +60,6 @@ export const useAccounts = () => {
   }, []);
   return {
     accounts,
+    unavailable,
   };
 };
